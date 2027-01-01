@@ -1,0 +1,614 @@
+:root {
+  --bg-page: #f4f5f7;
+  --bg-card: #ffffff;
+  --text-main: #161823;
+  --text-muted: #5c5e69;
+  --border-color: #e1e2e6;
+  --tiktok-red: #fe2c55;
+  --tiktok-red-hover: #e02449;
+  --tiktok-cyan: #25f4ee;
+  --shadow-card: 0 2px 8px rgba(22, 24, 35, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 16px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================= THANH TIẾN ĐỘ HOÀN THÀNH ================= */
+.progress-wrapper {
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 12px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e4e6eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tiktok-cyan) 0%, var(--tiktok-red) 100%);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ================= BỐ CỤC THẺ GOOGLE FORMS ================= */
+.form-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.header-card {
+  padding-top: 28px;
+}
+
+.tiktok-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--tiktok-cyan) 0%, var(--tiktok-red) 100%);
+}
+
+.form-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.form-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.required-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--tiktok-red);
+}
+
+.question-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.req {
+  color: var(--tiktok-red);
+}
+
+.text-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--border-color);
+  padding: 8px 2px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.text-input:focus {
+  border-bottom-color: var(--tiktok-red);
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.radio-option:hover {
+  background: #f8f8fa;
+}
+
+.radio-option input[type="radio"] {
+  accent-color: var(--tiktok-red);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.likert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.likert-options {
+  display: flex;
+  gap: 12px;
+}
+
+.likert-options label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.likert-options input[type="radio"] {
+  accent-color: var(--tiktok-red);
+  width: 18px;
+  height: 18px;
+}
+
+/* ================= TRANG 3: HƯỚNG DẪN XEM VIDEO ================= */
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.guide-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.guide-item strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 3px;
+}
+
+.guide-item p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.btn-primary {
+  background-color: var(--tiktok-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background-color: var(--tiktok-red-hover);
+}
+
+.error-msg {
+  color: var(--tiktok-red);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ================= GIAO DIỆN LƯỚT VIDEO NGẮN (KHUNG CHUẨN 9:16 NHƯ TIKTOK THẬT) ================= */
+.feed-wrapper {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tiktok-phone-frame {
+  position: relative;
+  width: auto;
+  height: 86vh;
+  max-height: 820px;
+  aspect-ratio: 9 / 16; /* Khóa đúng tỉ lệ dọc 9:16 */
+  max-width: 100%;
+  background: #000000;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(22, 24, 35, 0.18);
+  user-select: none;
+}
+
+.tiktok-top-overlay {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.tiktok-top-overlay .active-tab {
+  color: #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+  padding-bottom: 3px;
+}
+
+.tiktok-scroll-feed {
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.tiktok-scroll-feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* 1. Giữ slide xếp chồng như ban đầu để video tràn hết khung 9:16 */
+.tiktok-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #000000;
+  overflow: hidden;
+  display: block;
+}
+
+/* 2. Video chiếm trọn 100% khung */
+.video-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.exp-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Hiển thị trọn vẹn 100% khung hình video, không bị cắt */
+  background: #000000;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #1f2430 0%, #12141c 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  gap: 12px;
+}
+
+.avatar-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tiktok-cyan), var(--tiktok-red));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.swipe-up-cue {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  animation: bounceUp 1.5s infinite;
+}
+
+@keyframes bounceUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.pause-icon {
+  position: absolute;
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* 3. Cụm thông tin dưới đáy: Ép vừa phải, cân đối & dễ nhìn */
+.tiktok-bottom-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 12px 10px 12px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.5) 70%,
+    transparent 100%
+  );
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.creator-name {
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.video-caption {
+  font-size: 0.76rem;
+  line-height: 1.28;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+/* Nhãn AI: Gọn vừa mắt, giữ hiệu ứng kính mờ */
+.ai-label {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-align: left;
+  backdrop-filter: blur(4px);
+}
+
+.ai-label-simple,
+.ai-label-warning {
+  background: rgba(0, 0, 0, 0.56);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.fact-check-btn {
+  align-self: flex-start;
+  margin-top: 3px;
+  background: #ffffff;
+  color: var(--text-main);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s, background 0.15s;
+}
+
+.fact-check-btn:hover {
+  background: #f2f2f5;
+  transform: translateY(-1px);
+}
+
+.feed-controls {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.feed-controls button {
+  width: 100%;
+}
+
+/* Tối ưu tràn màn hình trên điện thoại */
+@media (max-width: 500px) {
+  body {
+    padding: 0;
+  }
+  .progress-wrapper {
+    padding: 10px 12px 0;
+  }
+  .form-container {
+    padding: 14px 10px 32px;
+  }
+  .tiktok-phone-frame {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  .feed-controls {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: auto;
+    z-index: 30;
+  }
+  .feed-controls button {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ================= POPUP TRA CỨU NGUỒN Y TẾ ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 24, 35, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  border-top: 5px solid var(--tiktok-red);
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tiktok-red);
+  background: rgba(254, 44, 85, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.modal-org {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  background: #f8f9fa;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.source-ext-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tiktok-red);
+  text-decoration: none;
+}
+
+.source-ext-link:hover {
+  text-decoration: underline;
+}

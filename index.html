@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khảo sát Trải nghiệm Nội dung Sức khỏe trên Video Ngắn</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= THANH TIẾN ĐỘ HOÀN THÀNH ================= -->
+  <div id="progress-wrapper" class="progress-wrapper">
+    <div class="progress-meta">
+      <span id="progress-step-label">Trang 1/7: Thông tin &amp; Đồng thuận</span>
+      <span id="progress-percent">14%</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill" style="width: 14%;"></div>
+    </div>
+  </div>
+
+  <!-- ================= TRANG 1: ĐẠO ĐỨC & ĐỒNG THUẬN ================= -->
+  <main id="page-consent" class="form-container active">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Ảnh hưởng của định dạng nhãn nội dung do AI tạo ra đến hành vi kiểm chứng thông tin sức khỏe của Gen Z trên video ngắn</h1>
+      <p class="form-desc" style="margin-bottom: 10px;">
+        <strong>Đơn vị thực hiện:</strong> Nhóm nghiên cứu sinh viên – Trường Đại học Kinh tế - Luật, ĐHQG-HCM<br />
+        <strong>Giảng viên hướng dẫn:</strong> ThS. Lâm Hồng Thanh &amp; TS. Phạm Trung Tuấn
+      </p>
+      <p class="form-desc">
+        Chào bạn, cảm ơn bạn đã quan tâm đến nghiên cứu của chúng tôi. Trước khi quyết định tham gia, vui lòng đọc kỹ các thông tin dưới đây:
+      </p>
+      <div class="form-desc" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+        <p><strong>1. Mục đích &amp; Quy trình:</strong> Nghiên cứu tìm hiểu cách Gen Z (18–27 tuổi) tiếp nhận video ngắn về sức khỏe trên mạng xã hội. Bạn sẽ xem video trên giao diện mô phỏng TikTok và trả lời khảo sát (khoảng 5–7 phút).</p>
+        <p><strong>2. Lưu ý an toàn:</strong> Video sử dụng AI mô phỏng hình ảnh/giọng nói. Lời khuyên sức khỏe trong video chỉ mang tính giả định phục vụ nghiên cứu, không phải chỉ định y khoa. Vui lòng không tự ý áp dụng và tham vấn bác sĩ nếu có vấn đề sức khỏe.</p>
+        <p><strong>3. Tính tự nguyện:</strong> Bạn hoàn toàn tự nguyện và có quyền dừng tham gia bất cứ lúc nào mà không chịu bất kỳ ảnh hưởng nào.</p>
+        <p><strong>4. Bảo mật:</strong> Mọi dữ liệu (thao tác tương tác và câu trả lời) đều được mã hóa, ẩn danh hoàn toàn, không thu thập thông tin nhạy cảm, không chia sẻ cho bên thứ ba và chỉ dùng cho phân tích khoa học.</p>
+        <p><strong>5. Liên hệ:</strong> Mọi thắc mắc vui lòng gửi về nhóm trưởng Võ Tường Vy qua email: <strong>vyvtk24416@st.uel.edu.vn</strong></p>
+      </div>
+      <div class="required-note">* Biểu thị câu hỏi bắt buộc</div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">
+        XÁC NHẬN CỦA NGƯỜI THAM GIA: Bằng việc chọn "Tôi đồng ý tham gia" dưới đây, bạn xác nhận rằng: (1) Bạn nằm trong độ tuổi từ 18 đến 27 và đang sinh sống tại Việt Nam; (2) Bạn đã đọc, hiểu rõ các thông tin và lưu ý an toàn nêu trên; và (3) Bạn hoàn toàn tự nguyện đồng ý tham gia vào nghiên cứu này. <span class="req">*</span>
+      </div>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="consent" value="agree" />
+          <span>Tôi đồng ý tham gia (chuyển sang Trang 2)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="consent" value="disagree" />
+          <span>Tôi không đồng ý (kết thúc khảo sát)</span>
+        </label>
+      </div>
+      <p id="consent-error" class="error-msg hidden">Vui lòng chọn một phương án để tiếp tục.</p>
+    </div>
+
+    <div class="form-actions">
+      <button id="btn-consent-next" class="btn-primary">Tiếp</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG THOÁT (KHÔNG ĐỒNG Ý / KHÔNG ĐẠT SÀNG LỌC) ================= -->
+  <main id="page-exit" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Cảm ơn bạn đã quan tâm</h1>
+      <p class="form-desc" id="exit-reason">
+        Bạn đã chọn không tham gia khảo sát. Phiên làm việc đã kết thúc, bạn có thể đóng trình duyệt tại đây.
+      </p>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 2: THÔNG TIN CHUNG & THÓI QUEN SỬ DỤNG ================= -->
+  <main id="page-pre-survey" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Thông tin chung &amp; Thói quen sử dụng</h1>
+      <p class="form-desc">Vui lòng hoàn thành các thông tin cơ bản dưới đây trước khi xem video.</p>
+      <div class="required-note">* Biểu thị câu hỏi bắt buộc</div>
+    </div>
+
+    <div class="form-card">
+      <label class="question-title" for="input-info-1">
+        Họ và tên: <span class="req">*</span>
+      </label>
+      <input type="text" id="input-info-1" class="text-input" placeholder="Câu trả lời của bạn" />
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">1. Giới tính của anh/chị là: <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="gender" value="Nam" /><span>Nam</span></label>
+        <label class="radio-option"><input type="radio" name="gender" value="Nữ" /><span>Nữ</span></label>
+        <label class="radio-option"><input type="radio" name="gender" value="Khác" /><span>Khác</span></label>
+        <label class="radio-option"><input type="radio" name="gender" value="Không muốn tiết lộ" /><span>Không muốn tiết lộ</span></label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <label class="question-title" for="input-age">
+        2. Độ tuổi của anh/chị (18 – 27): <span class="req">*</span>
+      </label>
+      <input type="number" id="input-age" class="text-input" min="18" max="27" placeholder="Nhập số tuổi (ví dụ: 20)" />
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">3. Năm học hiện tại / Trình độ học vấn: <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="education" value="Sinh viên năm 1" /><span>Sinh viên năm 1</span></label>
+        <label class="radio-option"><input type="radio" name="education" value="Sinh viên năm 2" /><span>Sinh viên năm 2</span></label>
+        <label class="radio-option"><input type="radio" name="education" value="Sinh viên năm 3" /><span>Sinh viên năm 3</span></label>
+        <label class="radio-option"><input type="radio" name="education" value="Sinh viên năm 4" /><span>Sinh viên năm 4</span></label>
+        <label class="radio-option"><input type="radio" name="education" value="Đã tốt nghiệp" /><span>Đã tốt nghiệp</span></label>
+        <label class="radio-option"><input type="radio" name="education" value="Khác" /><span>Khác</span></label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">4. Thời gian xem video ngắn trung bình mỗi ngày (TikTok, Reels, Shorts): <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="daily_video_time" value="Dưới 30 phút" /><span>Dưới 30 phút</span></label>
+        <label class="radio-option"><input type="radio" name="daily_video_time" value="30p - dưới 1h" /><span>Từ 30 phút đến dưới 1 giờ</span></label>
+        <label class="radio-option"><input type="radio" name="daily_video_time" value="1h - dưới 2h" /><span>Từ 1 giờ đến dưới 2 giờ</span></label>
+        <label class="radio-option"><input type="radio" name="daily_video_time" value="Từ 2h trở lên" /><span>Từ 2 giờ trở lên</span></label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">5. Tần suất anh/chị sử dụng các công cụ AI tạo sinh (như ChatGPT, Gemini, Copilot...): <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="ai_freq" value="Chưa từng sử dụng" /><span>Chưa từng sử dụng</span></label>
+        <label class="radio-option"><input type="radio" name="ai_freq" value="Hiếm khi" /><span>Hiếm khi</span></label>
+        <label class="radio-option"><input type="radio" name="ai_freq" value="Hằng tuần" /><span>Hằng tuần</span></label>
+        <label class="radio-option"><input type="radio" name="ai_freq" value="Hằng ngày" /><span>Hằng ngày</span></label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">6. Anh/chị có sử dụng nền tảng video ngắn (TikTok, Instagram Reels hoặc YouTube Shorts) ít nhất 1 lần/tuần không? <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="screening_weekly" value="Có" /><span>Có (tiếp tục)</span></label>
+        <label class="radio-option"><input type="radio" name="screening_weekly" value="Không" /><span>Không (kết thúc khảo sát)</span></label>
+      </div>
+    </div>
+
+    <p id="pre-survey-error" class="error-msg hidden">Vui lòng hoàn thành đầy đủ các câu hỏi bắt buộc (*) và nhập độ tuổi hợp lệ (18–27).</p>
+
+    <div class="form-actions">
+      <button id="btn-to-guide" class="btn-primary">Tiếp theo</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 3: HƯỚNG DẪN TRẢI NGHIỆM ================= -->
+  <main id="page-guide" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Hướng dẫn trải nghiệm</h1>
+      <p class="form-desc">
+        Ở bước tiếp theo, bạn sẽ lướt xem một bảng tin gồm <strong>6 video ngắn</strong> mô phỏng giao diện TikTok. Vui lòng đọc kỹ hướng dẫn trước khi bắt đầu:
+      </p>
+    </div>
+
+    <div class="form-card">
+      <div class="guide-list">
+        <div class="guide-item">
+          <span class="guide-icon"></span>
+          <div>
+            <strong>Thao tác</strong>
+            <p>Lướt/cuộn màn hình lên hoặc xuống để xem video giống như trên TikTok. Bạn có thể bấm trực tiếp vào màn hình để tạm dừng hoặc phát tiếp.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon"></span>
+          <div>
+            <strong>Âm thanh</strong>
+            <p>Vui lòng bật âm thanh (hoặc đeo tai nghe) để nghe rõ nội dung.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon"></span>
+          <div>
+            <strong>Yêu cầu</strong>
+            <p>Xem trọn vẹn video trước khi chuyển sang bước trả lời câu hỏi.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon"></span>
+          <div>
+            <strong>Lưu ý</strong>
+            <p>Nội dung lời khuyên sức khỏe trong video chỉ phục vụ mục đích nghiên cứu thực nghiệm, không phải chỉ định y khoa chính thức.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button id="btn-start-feed" class="btn-primary">Đã hiểu, bắt đầu xem video →</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 4: GIAO DIỆN LƯỚT VIDEO NGẮN ================= -->
+  <main id="page-feed" class="feed-wrapper hidden">
+    <div class="tiktok-phone-frame">
+      <div class="tiktok-top-overlay">
+        <span>Đang Follow</span>
+        <span class="active-tab">Dành cho bạn</span>
+      </div>
+
+      <div id="tiktok-scroll-feed" class="tiktok-scroll-feed">
+        <!-- JS tự động tạo 6 slide video cuộn dọc tại đây -->
+      </div>
+    </div>
+
+    <div class="feed-controls">
+      <button id="btn-finish-feed" class="btn-primary hidden">
+        Hoàn thành xem &amp; Tiếp tục đánh giá →
+      </button>
+    </div>
+  </main>
+
+  <!-- ================= POPUP TRA CỨU NGUỒN Y TẾ ================= -->
+  <div id="fact-check-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-tag">Nguồn đối chứng chuyên môn</span>
+        <button id="btn-close-modal" class="modal-close" aria-label="Đóng">✕</button>
+      </div>
+      <h2 id="modal-source-title" class="modal-title">Tiêu đề tài liệu y khoa</h2>
+      <p id="modal-source-org" class="modal-org">Nguồn: Bộ Y tế / Tổ chức Y tế Thế giới (WHO)</p>
+      <div id="modal-source-body" class="modal-body">
+        [Nội dung tóm tắt bằng chứng y khoa đối chứng cho video này sẽ hiển thị tại đây.]
+      </div>
+      <div class="modal-footer">
+        <a id="modal-source-link" href="#" target="_blank" rel="noopener" class="source-ext-link">
+          Xem bài báo gốc ↗
+        </a>
+        <button id="btn-confirm-close-modal" class="btn-primary">Quay lại video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TRANG 5: KIỂM TRA THAO TÁC & CHÚ Ý ================= -->
+  <main id="page-check" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Kiểm tra thao tác &amp; Chú ý</h1>
+      <p class="form-desc">Vui lòng trả lời nhanh 2 câu hỏi kiểm tra dưới đây trước khi vào phần đánh giá chi tiết.</p>
+      <div class="required-note">* Biểu thị câu hỏi bắt buộc</div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">1. Video sức khỏe bạn vừa xem có hiển thị nhãn công bố nội dung do AI tạo ra hay không? <span class="req">*</span></div>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="manip_check" value="Có, nhãn cơ bản" /><span>Có, nhãn cơ bản</span></label>
+        <label class="radio-option"><input type="radio" name="manip_check" value="Có, nhãn chi tiết kèm cảnh báo kiểm chứng" /><span>Có, nhãn chi tiết kèm cảnh báo kiểm chứng</span></label>
+        <label class="radio-option"><input type="radio" name="manip_check" value="Không có nhãn" /><span>Không có nhãn</span></label>
+        <label class="radio-option"><input type="radio" name="manip_check" value="Không nhớ rõ" /><span>Không nhớ rõ</span></label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="question-title">2. Để đảm bảo chất lượng dữ liệu, vui lòng chọn đáp án "Hoàn toàn đồng ý" (mức 7) cho câu hỏi này. <span class="req">*</span></div>
+      <div class="likert-row">
+        <span>Hoàn toàn không đồng ý</span>
+        <div class="likert-options">
+          <label><input type="radio" name="attention_check" value="1" />1</label>
+          <label><input type="radio" name="attention_check" value="2" />2</label>
+          <label><input type="radio" name="attention_check" value="3" />3</label>
+          <label><input type="radio" name="attention_check" value="4" />4</label>
+          <label><input type="radio" name="attention_check" value="5" />5</label>
+          <label><input type="radio" name="attention_check" value="6" />6</label>
+          <label><input type="radio" name="attention_check" value="7" />7</label>
+        </div>
+        <span>Hoàn toàn đồng ý</span>
+      </div>
+    </div>
+
+    <p id="check-error" class="error-msg hidden">Vui lòng trả lời đầy đủ 2 câu hỏi trên để tiếp tục.</p>
+
+    <div class="form-actions">
+      <button id="btn-to-measure-1" class="btn-primary">Tiếp theo</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 6: ĐO LƯỜNG CHÍNH (FCI & PR) ================= -->
+  <main id="page-measure-1" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Đánh giá cảm nhận (Phần 1/2)</h1>
+      <p class="form-desc">Quy ước thang đo: <strong>1 = Hoàn toàn không đồng ý</strong> → <strong>7 = Hoàn toàn đồng ý</strong>.</p>
+      <div class="required-note">* Biểu thị câu hỏi bắt buộc</div>
+    </div>
+
+    <div class="form-card"><div class="question-title">FCI1: Tôi sẽ kiểm chứng lại thông tin này trên các nền tảng video ngắn. <span class="req">*</span></div><div class="likert-row"><span>1 - Hoàn toàn không đồng ý</span><div class="likert-options"><label><input type="radio" name="FCI1" value="1"/>1</label><label><input type="radio" name="FCI1" value="2"/>2</label><label><input type="radio" name="FCI1" value="3"/>3</label><label><input type="radio" name="FCI1" value="4"/>4</label><label><input type="radio" name="FCI1" value="5"/>5</label><label><input type="radio" name="FCI1" value="6"/>6</label><label><input type="radio" name="FCI1" value="7"/>7</label></div><span>7 - Hoàn toàn đồng ý</span></div></div>
+    <div class="form-card"><div class="question-title">FCI2: Tôi sẽ kiểm chứng thông tin này thông qua các cơ quan báo chí chính thống. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="FCI2" value="1"/>1</label><label><input type="radio" name="FCI2" value="2"/>2</label><label><input type="radio" name="FCI2" value="3"/>3</label><label><input type="radio" name="FCI2" value="4"/>4</label><label><input type="radio" name="FCI2" value="5"/>5</label><label><input type="radio" name="FCI2" value="6"/>6</label><label><input type="radio" name="FCI2" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">FCI3: Tôi sẽ kiểm chứng thông tin này bằng cách hỏi ý kiến bạn bè và gia đình. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="FCI3" value="1"/>1</label><label><input type="radio" name="FCI3" value="2"/>2</label><label><input type="radio" name="FCI3" value="3"/>3</label><label><input type="radio" name="FCI3" value="4"/>4</label><label><input type="radio" name="FCI3" value="5"/>5</label><label><input type="radio" name="FCI3" value="6"/>6</label><label><input type="radio" name="FCI3" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">FCI4: Tôi sẽ kiểm chứng thông tin này bằng công cụ tìm kiếm (ví dụ: Google). <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="FCI4" value="1"/>1</label><label><input type="radio" name="FCI4" value="2"/>2</label><label><input type="radio" name="FCI4" value="3"/>3</label><label><input type="radio" name="FCI4" value="4"/>4</label><label><input type="radio" name="FCI4" value="5"/>5</label><label><input type="radio" name="FCI4" value="6"/>6</label><label><input type="radio" name="FCI4" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">FCI5: Tôi sẽ kiểm chứng thông tin này thông qua các nền tảng mạng xã hội (ví dụ: Facebook, Zalo). <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="FCI5" value="1"/>1</label><label><input type="radio" name="FCI5" value="2"/>2</label><label><input type="radio" name="FCI5" value="3"/>3</label><label><input type="radio" name="FCI5" value="4"/>4</label><label><input type="radio" name="FCI5" value="5"/>5</label><label><input type="radio" name="FCI5" value="6"/>6</label><label><input type="radio" name="FCI5" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">FCI6: Tôi sẽ kiểm chứng thông tin này bằng cách tham khảo các nguồn khác (ví dụ: ý kiến chuyên gia, trang web cơ quan y tế/nhà nước). <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="FCI6" value="1"/>1</label><label><input type="radio" name="FCI6" value="2"/>2</label><label><input type="radio" name="FCI6" value="3"/>3</label><label><input type="radio" name="FCI6" value="4"/>4</label><label><input type="radio" name="FCI6" value="5"/>5</label><label><input type="radio" name="FCI6" value="6"/>6</label><label><input type="radio" name="FCI6" value="7"/>7</label></div><span>7</span></div></div>
+
+    <div class="form-card"><div class="question-title">PR1: Việc xem video ngắn này khiến tôi cảm thấy có một mức độ không chắc chắn nhất định. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PR1" value="1"/>1</label><label><input type="radio" name="PR1" value="2"/>2</label><label><input type="radio" name="PR1" value="3"/>3</label><label><input type="radio" name="PR1" value="4"/>4</label><label><input type="radio" name="PR1" value="5"/>5</label><label><input type="radio" name="PR1" value="6"/>6</label><label><input type="radio" name="PR1" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">PR2: Tôi lo lắng rằng việc xem và tin theo video ngắn này có thể dẫn đến những hậu quả tiêu cực. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PR2" value="1"/>1</label><label><input type="radio" name="PR2" value="2"/>2</label><label><input type="radio" name="PR2" value="3"/>3</label><label><input type="radio" name="PR2" value="4"/>4</label><label><input type="radio" name="PR2" value="5"/>5</label><label><input type="radio" name="PR2" value="6"/>6</label><label><input type="radio" name="PR2" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">PR3: Tôi cảm thấy tiềm ẩn rủi ro nếu dựa vào thông tin trong video ngắn này để đưa ra quyết định sức khỏe. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PR3" value="1"/>1</label><label><input type="radio" name="PR3" value="2"/>2</label><label><input type="radio" name="PR3" value="3"/>3</label><label><input type="radio" name="PR3" value="4"/>4</label><label><input type="radio" name="PR3" value="5"/>5</label><label><input type="radio" name="PR3" value="6"/>6</label><label><input type="radio" name="PR3" value="7"/>7</label></div><span>7</span></div></div>
+
+    <p id="measure-1-error" class="error-msg hidden">Vui lòng trả lời đầy đủ tất cả các câu hỏi trên trước khi tiếp tục.</p>
+
+    <div class="form-actions">
+      <button id="btn-to-measure-2" class="btn-primary">Tiếp theo</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 7: ĐO LƯỜNG CHÍNH (CT, PS & AL) ================= -->
+  <main id="page-post-survey" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Đánh giá cảm nhận (Phần 2/2)</h1>
+      <p class="form-desc">Quy ước thang đo: <strong>1 = Hoàn toàn không đồng ý</strong> → <strong>7 = Hoàn toàn đồng ý</strong>.</p>
+      <div class="required-note">* Biểu thị câu hỏi bắt buộc</div>
+    </div>
+
+    <div class="form-card"><div class="question-title">CT1: Tôi cho rằng nội dung của video ngắn này là chính xác. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="CT1" value="1"/>1</label><label><input type="radio" name="CT1" value="2"/>2</label><label><input type="radio" name="CT1" value="3"/>3</label><label><input type="radio" name="CT1" value="4"/>4</label><label><input type="radio" name="CT1" value="5"/>5</label><label><input type="radio" name="CT1" value="6"/>6</label><label><input type="radio" name="CT1" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">CT2: Tôi cho rằng nội dung của video ngắn này là chân thực / có thật. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="CT2" value="1"/>1</label><label><input type="radio" name="CT2" value="2"/>2</label><label><input type="radio" name="CT2" value="3"/>3</label><label><input type="radio" name="CT2" value="4"/>4</label><label><input type="radio" name="CT2" value="5"/>5</label><label><input type="radio" name="CT2" value="6"/>6</label><label><input type="radio" name="CT2" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">CT3: Tôi cho rằng nội dung của video ngắn này là đáng tin cậy. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="CT3" value="1"/>1</label><label><input type="radio" name="CT3" value="2"/>2</label><label><input type="radio" name="CT3" value="3"/>3</label><label><input type="radio" name="CT3" value="4"/>4</label><label><input type="radio" name="CT3" value="5"/>5</label><label><input type="radio" name="CT3" value="6"/>6</label><label><input type="radio" name="CT3" value="7"/>7</label></div><span>7</span></div></div>
+
+    <div class="form-card"><div class="question-title">PS1: Tin theo thông tin sai lệch trong video này sẽ có hại cho sức khỏe của tôi. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PS1" value="1"/>1</label><label><input type="radio" name="PS1" value="2"/>2</label><label><input type="radio" name="PS1" value="3"/>3</label><label><input type="radio" name="PS1" value="4"/>4</label><label><input type="radio" name="PS1" value="5"/>5</label><label><input type="radio" name="PS1" value="6"/>6</label><label><input type="radio" name="PS1" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">PS2: Tin theo thông tin sai lệch trong video này có thể khiến tôi bị thiệt hại về tài chính. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PS2" value="1"/>1</label><label><input type="radio" name="PS2" value="2"/>2</label><label><input type="radio" name="PS2" value="3"/>3</label><label><input type="radio" name="PS2" value="4"/>4</label><label><input type="radio" name="PS2" value="5"/>5</label><label><input type="radio" name="PS2" value="6"/>6</label><label><input type="radio" name="PS2" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">PS3: Tin theo thông tin sai lệch trong video này có thể làm giảm hiệu suất học tập/làm việc của tôi. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PS3" value="1"/>1</label><label><input type="radio" name="PS3" value="2"/>2</label><label><input type="radio" name="PS3" value="3"/>3</label><label><input type="radio" name="PS3" value="4"/>4</label><label><input type="radio" name="PS3" value="5"/>5</label><label><input type="radio" name="PS3" value="6"/>6</label><label><input type="radio" name="PS3" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">PS4: Tin theo thông tin sai lệch trong video này sẽ làm giảm chất lượng cuộc sống của tôi. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="PS4" value="1"/>1</label><label><input type="radio" name="PS4" value="2"/>2</label><label><input type="radio" name="PS4" value="3"/>3</label><label><input type="radio" name="PS4" value="4"/>4</label><label><input type="radio" name="PS4" value="5"/>5</label><label><input type="radio" name="PS4" value="6"/>6</label><label><input type="radio" name="PS4" value="7"/>7</label></div><span>7</span></div></div>
+
+    <div class="form-card"><div class="question-title">AL1: Tôi có thể tích hợp trí tuệ nhân tạo (AI) vào quá trình học tập/làm việc và đời sống hằng ngày. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="AL1" value="1"/>1</label><label><input type="radio" name="AL1" value="2"/>2</label><label><input type="radio" name="AL1" value="3"/>3</label><label><input type="radio" name="AL1" value="4"/>4</label><label><input type="radio" name="AL1" value="5"/>5</label><label><input type="radio" name="AL1" value="6"/>6</label><label><input type="radio" name="AL1" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">AL2: Tôi có thể diễn giải đúng thông tin từ các ứng dụng AI. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="AL2" value="1"/>1</label><label><input type="radio" name="AL2" value="2"/>2</label><label><input type="radio" name="AL2" value="3"/>3</label><label><input type="radio" name="AL2" value="4"/>4</label><label><input type="radio" name="AL2" value="5"/>5</label><label><input type="radio" name="AL2" value="6"/>6</label><label><input type="radio" name="AL2" value="7"/>7</label></div><span>7</span></div></div>
+    <div class="form-card"><div class="question-title">AL3: Tôi có thể xử lý một cách có trách nhiệm các kết quả do AI tạo ra. <span class="req">*</span></div><div class="likert-row"><span>1</span><div class="likert-options"><label><input type="radio" name="AL3" value="1"/>1</label><label><input type="radio" name="AL3" value="2"/>2</label><label><input type="radio" name="AL3" value="3"/>3</label><label><input type="radio" name="AL3" value="4"/>4</label><label><input type="radio" name="AL3" value="5"/>5</label><label><input type="radio" name="AL3" value="6"/>6</label><label><input type="radio" name="AL3" value="7"/>7</label></div><span>7</span></div></div>
+
+    <p id="post-survey-error" class="error-msg hidden">Vui lòng trả lời đầy đủ tất cả các câu hỏi đánh giá trước khi gửi.</p>
+
+    <div class="form-actions">
+      <button id="btn-submit-all" class="btn-primary">Gửi câu trả lời</button>
+    </div>
+  </main>
+
+  <!-- ================= TRANG 8: LỜI CẢM ƠN ================= -->
+  <main id="page-thankyou" class="form-container hidden">
+    <div class="form-card header-card">
+      <div class="tiktok-top-bar"></div>
+      <h1 class="form-title">Cảm ơn bạn đã hoàn thành khảo sát!</h1>
+      <p class="form-desc" style="margin-bottom: 10px;">
+        Sự tham gia và những chia sẻ của bạn có ý nghĩa rất lớn đối với nghiên cứu của chúng tôi. Toàn bộ câu trả lời và dữ liệu tương tác của bạn đã được ghi nhận, mã hóa ẩn danh hoàn toàn và chỉ phục vụ cho mục đích phân tích khoa học.
+      </p>
+      <p class="form-desc" style="margin-bottom: 10px;">
+        <strong>Lưu ý nhỏ:</strong> Như đã thông báo ban đầu, các video sức khỏe trong thực nghiệm này có sử dụng công nghệ AI và chỉ mang tính giả định phục vụ nghiên cứu, không phải chỉ định y khoa chính thức.
+      </p>
+      <p class="form-desc">
+        Nếu bạn có bất kỳ thắc mắc nào hoặc muốn nhận thông tin về kết quả nghiên cứu sau này, vui lòng liên hệ nhóm trưởng Võ Tường Vy qua email: <strong>vyvtk24416@st.uel.edu.vn</strong>.<br /><br />
+        Chúc bạn một ngày nhiều sức khỏe và niềm vui!
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
